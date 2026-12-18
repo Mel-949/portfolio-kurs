@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Consultant-Cockpit · Format und Menge der Eingangsrechnungen – Zusammenfassung</title>
+<style>
+  * { box-sizing: border-box; }
+
+  :root {
+    --ink: #173d3b;
+    --muted: #586e69;
+    --green: #174b46;
+    --gold: #e6b84d;
+    --line: #dde6e0;
+    --paper: #ffffff;
+    --background: #f1f5f1;
+  }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.55;
+  }
+
+  .topbar {
+    background: #123b37;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .brand {
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .brand small {
+    display: block;
+    color: #bcd6cf;
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .prototype {
+    border: 1px solid #779c90;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .shell {
+    max-width: 1560px;
+    margin: auto;
+    padding: 30px;
+  }
+
+  .case-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .eyebrow {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(25px, 3vw, 37px);
+    line-height: 1.2;
+    margin: 8px 0 10px;
+    max-width: 1000px;
+  }
+
+  .preheader {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .stamp {
+    padding: 10px 14px;
+    background: #fff0ce;
+    border-radius: 10px;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .stamp strong { display: block; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .card {
+    padding: 22px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    margin-bottom: 22px;
+  }
+
+  h2 {
+    font-size: 19px;
+    margin: 0 0 10px;
+  }
+
+  .hint {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 18px;
+  }
+
+  .text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+  }
+
+  .intro { margin-bottom: 14px; }
+
+  .context summary {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .context .text { margin-top: 14px; }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline: 3px solid #bd8317;
+    outline-offset: 5px;
+    border-radius: 4px;
+  }
+
+  .tile {
+    background: white;
+    border: 1px solid var(--line);
+    border-top: 4px solid #bac9c1;
+    border-radius: 13px;
+    overflow: hidden;
+  }
+
+  .tile.active { border-top-color: #2d7760; }
+  .tile.later { border-top-color: var(--gold); }
+
+  .tile summary { padding: 18px; }
+
+  .tile summary:hover { background: #f8faf7; }
+
+  .tile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .number {
+    color: #71867d;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+    background: #edf1ee;
+    color: #576a61;
+  }
+
+  .badge.active {
+    background: #e2f1e8;
+    color: #225e43;
+  }
+
+  .badge.later {
+    background: #fff1cf;
+    color: #7a581b;
+  }
+
+  .tile h3 {
+    font-size: 17px;
+    line-height: 1.3;
+    margin: 15px 0 5px;
+  }
+
+  .tile-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .expand {
+    display: flex;
+    justify-content: space-between;
+    color: var(--green);
+    font-size: 12px;
+    margin-top: 17px;
+  }
+
+  .tile-detail {
+    padding: 16px 18px;
+    border-top: 1px solid var(--line);
+    background: #f8faf7;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .analysis { margin-top: 24px; }
+
+  .analysis-panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+
+  .analysis-panel > summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 18px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .panel-body { padding: 0 18px 18px; }
+
+  .checkpoint {
+    margin-top: 16px;
+    padding: 12px;
+    background: #f8f1dc;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+
+  .checkpoint strong {
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .next-step {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+  }
+
+  .next-step .eyebrow {
+    color: #d9bd70;
+    margin-bottom: 10px;
+  }
+
+  .next-step h2 { color: white; }
+
+  .next-step .text { color: #edf6f0; }
+
+  .questions {
+    max-height: 340px;
+    overflow: auto;
+    padding-right: 8px;
+    scrollbar-width: thin;
+  }
+
+  .task { border-top: 1px solid var(--line); }
+
+  .task summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .task-number {
+    background: #edf3ee;
+    padding: 1px 7px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+
+  .task-expand { margin-left: auto; }
+
+  .task-body { padding: 0 0 16px 32px; }
+
+  .time {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 8px;
+  }
+
+  details[open] > summary .expand span,
+  details[open] > summary .task-expand {
+    transform: rotate(45deg);
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (min-width: 1400px) {
+    .tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 1050px) {
+    .layout { grid-template-columns: 1fr; }
+
+    .sidebar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .sidebar .card { margin-bottom: 0; }
+
+    .sidebar .actions { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 650px) {
+    .topbar { padding: 15px 18px; }
+    .brand { font-size: 16px; }
+    .shell { padding: 20px 16px; }
+
+    .case-header {
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tiles,
+    .sidebar {
+      grid-template-columns: 1fr;
+    }
+
+    .card { padding: 18px; }
+    .questions { max-height: none; }
+  }
+
+  @media print {
+    body { background: white; }
+
+    .layout,
+    .tiles,
+    .sidebar {
+      display: block;
+    }
+
+    .tile { margin-bottom: 12px; }
+
+    .questions {
+      max-height: none;
+      overflow: visible;
+    }
+
+    .card,
+    .tile {
+      break-inside: avoid;
+    }
+
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      KI-Consultant-Cockpit
+      <small>Von der Kundenfrage zur geprüften Lösung</small>
+    </div>
+    <span class="prototype">Prototyp · Fallaufnahme</span>
+  </header>
+
+  <main class="shell">
+    <div class="case-header">
+      <div>
+        <div class="eyebrow">Dein aktueller Fall</div>
+        <h1>Format und Menge der Eingangsrechnungen – Zusammenfassung</h1>
+        <p class="preheader">320 Rechnungen pro Monat, ausschließlich PDF. Papierbelege sind ausgeschlossen.</p>
+      </div>
+      <div class="stamp">
+        <strong>Entwurf · Prüfung ausstehend</strong>
+        Erstellt: 17. November 2026 um 13:02
+      </div>
+    </div>
+
+    <div class="layout">
+      <div>
+        <section class="card">
+          <h2>Fallüberblick</h2>
+          <div class="text intro">Knappe Antwort auf die Verständnisfrage zur Menge und zum Format der Eingangsrechnungen sowie zum Ausschluss.</div>
+
+          <details class="context">
+            <summary>Ausgangslage öffnen</summary>
+            <div class="text">Es werden monatlich 320 Eingangsrechnungen geprüft – alle ausschließlich im PDF-Format. Papierbelege sind ausgeschlossen.</div>
+            <div class="checkpoint">
+              <strong>Prüfpunkt</strong>
+              <div class="text">Format und Menge bilden eine klare Rahmenbedingung für weitere Analysen.</div>
+            </div>
+          </details>
+        </section>
+
+        <section>
+          <h2>Deine acht Arbeitsbereiche</h2>
+          <p class="hint">
+            Die Kennzeichnung zeigt die vorläufige Priorität,
+            keinen Bearbeitungsfortschritt.
+            Klicke eine Kachel an, um die Begründung zu lesen.
+          </p>
+          <div class="tiles">
+    <details class="tile active">
+      <summary>
+        <div class="tile-top">
+          <span class="number">
+            01
+          </span>
+          <span class="badge active">Jetzt relevant</span>
+        </div>
+        <h3>Auftrag &amp; Ausgangslage</h3>
+        <p class="tile-subtitle">Auftrag, Ziel und Rahmen</p>
+        <span class="expand">
+          Einordnung ansehen <span>＋</span>
+        </span>
+      </summary>
+      <div class="tile-detail">Kernangabe ist dokumentiert.</div>
+    </details>
+  
+    <details class="tile later">
+      <summary>
+        <div class="tile-top">
+          <span class="number">
+            02
+          </span>
+          <span class="badge later">Später prüfen</span>
+        </div>
+        <h3>Organisation &amp; Veränderung</h3>
+        <p class="tile-subtitle">Menschen und Zusammenarbeit</p>
+        <span class="expand">
+          Einordnung ansehen <span>＋</span>
+        </span>
+      </summary>
+      <div class="tile-detail">.</div>
+    </details>
+  
+    <details class="tile active">
+      <summary>
+        <div class="tile-top">
+          <span class="number">
+            03
+          </span>
+          <span class="badge active">Jetzt relevant</span>
+        </div>
+        <h3>Prozesse &amp; Anwendungsfälle</h3>
+        <p class="tile-subtitle">Abläufe und Potenziale</p>
+        <span class="expand">
+          Einordnung ansehen <span>＋</span>
+        </span>
+      </summary>
+      <div class="tile-detail">Prozessgestaltung hängt von Format und Menge ab.</div>
+    </details>
+  
+    <details class="tile active">
+      <summary>
+        <div class="tile-top">
+          <span class="number">
+            04
+          </span>
+          <span class="badge active">Jetzt relevant</span>
+        </div>
+        <h3>Wissen &amp; Daten</h3>
+        <p class="tile-subtitle">Quellen und Datenqualität</p>
+        <span class="expand">
+          Einordnung ansehen <span>＋</span>
+        </span>
+      </summary>
+      <div class="tile-detail">Homogenität der Daten gegeben.</div>
+    </details>
+  
+    <details class="tile later">
+      <summary>
+        <div class="tile-top">
+          <span class="number">
+            05
+          </span>
+          <span class="badge later">Später prüfen</span>
+        </div>
+        <h3>Lösung &amp; Technik</h3>
+        <p class="tile-subtitle">Ansätze und Voraussetzungen</p>
+        <span class="expand">
+          Einordnung ansehen <span>＋</span>
+        </span>
+      </summary>
+      <div class="tile-detail">.</div>
+    </details>
+  
+    <details class="tile later">
+      <summary>
+        <div class="tile-top">
+          <span class="number">
+            06
+          </span>
+          <span class="badge later">Später prüfen</span>
+        </div>
+        <h3>Verantwortung &amp; Kontrolle</h3>
+        <p class="tile-subtitle">Zuständigkeiten und Freigaben</p>
+        <span class="expand">
+          Einordnung ansehen <span>＋</span>
+        </span>
+      </summary>
+      <div class="tile-detail">.</div>
+    </details>
+  
+    <details class="tile later">
+      <summary>
+        <div class="tile-top">
+          <span class="number">
+            07
+          </span>
+          <span class="badge later">Später prüfen</span>
+        </div>
+        <h3>Tests &amp; Nutzen</h3>
+        <p class="tile-subtitle">Qualität und Mehrwert</p>
+        <span class="expand">
+          Einordnung ansehen <span>＋</span>
+        </span>
+      </summary>
+      <div class="tile-detail">.</div>
+    </details>
+  
+    <details class="tile later">
+      <summary>
+        <div class="tile-top">
+          <span class="number">
+            08
+          </span>
+          <span class="badge later">Später prüfen</span>
+        </div>
+        <h3>Einführung &amp; Betrieb</h3>
+        <p class="tile-subtitle">Pilotierung und Weiterentwicklung</p>
+        <span class="expand">
+          Einordnung ansehen <span>＋</span>
+        </span>
+      </summary>
+      <div class="tile-detail">.</div>
+    </details>
+  </div>
+        </section>
+
+        <section class="analysis">
+          <h2>Analyse und Entscheidungsgrundlage</h2>
+          <p class="hint">
+            Öffne die Details, die du gerade brauchst.
+          </p>
+          
+    <details class="analysis-panel">
+      <summary>
+        Angaben, Annahmen und Lücken
+        <span>＋</span>
+      </summary>
+      <div class="panel-body">
+        <div class="text">Klare Angabe: 320 Belege pro Monat, Format ausschließlich PDF, keine Papierbelege.</div>
+        <div class="checkpoint">
+          <strong>Prüfpunkt</strong>
+          <div class="text">Keine Unklarheiten zu Menge und Format, andere Prozessdetails offen.</div>
+        </div>
+      </div>
+    </details>
+  
+          
+    <details class="analysis-panel">
+      <summary>
+        Mögliche Lösungsrichtungen
+        <span>＋</span>
+      </summary>
+      <div class="panel-body">
+        <div class="text">Können offenbleiben; keine Folgerungen rein aus Menge und Format.</div>
+        <div class="checkpoint">
+          <strong>Prüfpunkt</strong>
+          <div class="text">Nächste Entscheidungen hängen von Prozess- und Zielklärung ab.</div>
+        </div>
+      </div>
+    </details>
+  
+          
+    <details class="analysis-panel">
+      <summary>
+        Risiken und notwendige Prüfungen
+        <span>＋</span>
+      </summary>
+      <div class="panel-body">
+        <div class="text">Keine zur Format-/Mengenangabe.</div>
+        <div class="checkpoint">
+          <strong>Prüfpunkt</strong>
+          <div class="text">Risiken ergeben sich erst aus dem weiteren Kontext.</div>
+        </div>
+      </div>
+    </details>
+  
+          
+    <details class="analysis-panel">
+      <summary>
+        Test und Nutzenbeleg
+        <span>＋</span>
+      </summary>
+      <div class="panel-body">
+        <div class="text">Nicht relevant für reine Mengen- und Formatfrage.</div>
+        <div class="checkpoint">
+          <strong>Prüfpunkt</strong>
+          <div class="text">Nutzenbelege folgen aus den weiteren Analyseschritten.</div>
+        </div>
+      </div>
+    </details>
+  
+          
+    <details class="analysis-panel">
+      <summary>
+        Vollständige Bereichseinordnung
+        <span>＋</span>
+      </summary>
+      <div class="panel-body">
+        <div class="text">1. Auftrag &amp; Ausgangslage – Jetzt relevant: Kernangabe ist dokumentiert.
+2. Organisation &amp; Veränderung – Später prüfen.
+3. Prozesse &amp; Anwendungsfälle – Jetzt relevant: Prozessgestaltung hängt von Format und Menge ab.
+4. Wissen &amp; Daten – Jetzt relevant: Homogenität der Daten gegeben.
+5. Lösung &amp; Technik – Später prüfen.
+6. Verantwortung &amp; Kontrolle – Später prüfen.
+7. Tests &amp; Nutzen – Später prüfen.
+8. Einführung &amp; Betrieb – Später prüfen.</div>
+        <div class="checkpoint">
+          <strong>Prüfpunkt</strong>
+          <div class="text">Weitere Details zu Abläufen und Problemen sind für die weiteren Schritte noch offen.</div>
+        </div>
+      </div>
+    </details>
+  
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <section class="card next-step">
+          <div class="eyebrow">Empfehlung zur Prüfung</div>
+          <h2>Nächster sinnvoller Schritt</h2>
+
+          <details class="context" open>
+            <summary>Empfehlung öffnen / schließen</summary>
+            <div class="text">Bei Bedarf Analyse der PDF-Struktur und des Prüfprozesses.</div>
+            <div class="text" style="margin-top:14px">Wenn Details zur Prozessgestaltung fehlen, sollte dies nachgeholt werden.</div>
+          </details>
+        </section>
+
+        <section class="card">
+          <h2>Was wir noch klären müssen</h2>
+
+          <div
+            class="questions text"
+            tabindex="0"
+            role="region"
+            aria-label="Vorrangige Rückfragen"
+          >Keine Rückfragen zu Menge und Format offen.</div>
+
+          <details class="context" style="margin-top:14px">
+            <summary>Priorität der Rückfragen</summary>
+            <div class="text">Klärungen zu Inhalt und Aufbau der PDF-Dateien können bei Bedarf folgen.</div>
+          </details>
+        </section>
+
+        <section class="card actions">
+          <h2>Deine nächsten drei Aufgaben</h2>
+          <p class="hint">
+            Vorgeschlagen · noch nicht ausgeführt
+          </p>
+          
+  <details class="task">
+    <summary>
+      <span class="task-number">1</span>
+      <span>Aktuelle Angabe dokumentieren</span>
+      <span class="task-expand">＋</span>
+    </summary>
+    <div class="task-body">
+      <div class="time">Sofort</div>
+      <div class="text">Menge und Format wie genannt dokumentieren: 320/Monat, ausschließlich PDF, Papier ausgeschlossen.</div>
+    </div>
+  </details>
+
+  <details class="task">
+    <summary>
+      <span class="task-number">2</span>
+      <span>Sonstige Prozessdetails erfassen</span>
+      <span class="task-expand">＋</span>
+    </summary>
+    <div class="task-body">
+      <div class="time">Nachgelagert</div>
+      <div class="text">Weitere Prozessinformationen und Herausforderungen aufnehmen.</div>
+    </div>
+  </details>
+
+  <details class="task">
+    <summary>
+      <span class="task-number">3</span>
+      <span>Formatunabhängige Risiken prüfen</span>
+      <span class="task-expand">＋</span>
+    </summary>
+    <div class="task-body">
+      <div class="time">Nachgelagert</div>
+      <div class="text">Bei Änderung der Formate/Ausschlüsse organisatorische und technische Folgen prüfen.</div>
+    </div>
+  </details>
+
+        </section>
+      </aside>
+    </div>
+
+    <footer>
+      Diese Ansicht zeigt das Ergebnis eines einzelnen Durchlaufs.
+      Kacheln und Details sind aufklappbar. Falleingabe,
+      Antwortfunktion und dauerhafte Fallablage sind noch nicht
+      angebunden. Angaben und Empfehlungen sind vor der
+      Verwendung zu prüfen.
+    </footer>
+  </main>
+</body>
+</html>
